@@ -1,0 +1,56 @@
+<odoo>
+  <data>
+
+    <record id="partner_chinese_stats.form" model="ir.ui.view">
+        <field name="name">partner_chinese_stats form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Signo chinito">
+                    <group>
+                        <field name="f_nac" string="Fecha nacimiento"/>
+                        <field name="edad" string="Edad"/>
+                        <field name="signo_chino" string="Signo horoscopo chinito"/>
+                    </group>
+                </page>
+                <page string="Membresía">
+                    <group>
+                        <field name="codigo_socio" string="Codigo socio"/>
+                        <field name="nivel_fidelidad" string="Nivel fidelidad"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="partner_chinese_stats.list" model="ir.ui.view">
+        <field name="name">partner_chinese_stats list</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='complete_name']" position="after">
+                <field name="signo_chino" string="Signo chinito"/>
+                <field name="nivel_fidelidad" string="Nivel fidelidad" decoration-info="nivel_fidelidad == 'Premium' or nivel_fidelidad == 'Oro'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="partner_chinese_stats.kanban" model="ir.ui.view">
+        <field name="name">partner_chinese_stats kanban</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.res_partner_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='mb-1']/field[@name='display_name']" position="after">
+                <div class="text-muted">
+                    <field name="signo_chino" string="Signo chinito"/>
+                </div>
+                <div class="fw-bold">
+                    <strong><field name="codigo_socio" string="Codigo socio"/></strong>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+  </data>
+</odoo>
